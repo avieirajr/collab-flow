@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projetos &amp; Laboratório | CollabFlow</title>
+<meta name="description" content="Aplicativos, experimentos, ferramentas e publicações da CollabFlow.">
+<link rel="canonical" href="https://collab-flow.org/projetos">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://collab-flow.org/projetos">
+<meta property="og:title" content="Projetos &amp; Laboratório | CollabFlow">
+<meta property="og:description" content="Aplicativos, experimentos, ferramentas e publicações da CollabFlow.">
+<meta property="og:image" content="https://collab-flow.org/og.png">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="theme-color" content="#F6F3EC">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="wrap top">
+  <a class="brand" href="index.html"><img src="logo.png" alt="CollabFlow, página inicial" width="88" height="88"></a>
+  <nav aria-label="Principal">
+    <ul>
+      <li><a href="index.html#atuacao">Atuação</a></li>
+      <li><a href="index.html#apps">Apps</a></li>
+      <li><a href="projetos.html" aria-current="page">Projetos</a></li>
+      <li><a href="index.html#sobre">Sobre</a></li>
+      <li><a href="index.html#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="conteudo">
+  <section class="wrap hero">
+    <h1>Projetos &amp; Laboratório</h1>
+    <p>Aplicativos, experimentos e ferramentas em desenvolvimento, reunidos no <a href="https://github.com/avieirajr">GitHub</a>.</p>
+  </section>
+
+  <section class="wrap" id="ferramentas">
+    <h2>Apps &amp; Ferramentas</h2>
+    <!-- Os cards vêm da lista em projetos.js -->
+    <ul class="cards" id="lista-projetos"></ul>
+  </section>
+
+  <section class="wrap" id="publicacoes">
+    <h2>Publicações &amp; Conteúdos</h2>
+    <ul class="rows links-list">
+      <li class="split">
+        <h3><a href="https://all.kanban.plus/en/content/kanbanplus/bwk/default/bwk-case-studies/reader/suzano-hr" lang="en">Suzano: Human Resource for Everyone</a></h3>
+        <p>Kanban.plus</p>
+      </li>
+      <li class="split">
+        <h3><a href="https://all.kanban.plus/en/content/kanbanplus/bwk/default/bwk-articles/reader/bwk-article-353-scrum" lang="en">3-5-3 (Scrum) Better with Kanban</a></h3>
+        <p>Kanban.plus</p>
+      </li>
+      <li class="split">
+        <h3><a href="https://all.kanban.plus/en/content/kanbanplus/f4p/default/f4p-case-studies/reader/f4p-case-suzano" lang="en">F4P and the pulp and paper industry</a></h3>
+        <p>Kanban.plus</p>
+      </li>
+      <li class="split">
+        <h3><a href="https://improvee.com.br/e-book-desvendando-o-poder-do-fit-for-purpose/">Desvendando o Poder do Fit for Purpose</a></h3>
+        <p>eBook</p>
+      </li>
+      <li class="split">
+        <h3><a href="https://kanbannapratica.com.br/">Kanban na Prática</a></h3>
+        <p>eBook</p>
+      </li>
+      <li class="split">
+        <h3><a href="https://a.co/d/gCYeHM9" lang="en">Discovering Kanban</a></h3>
+        <p>Tradução (EN → PT) do livro de David J. Anderson</p>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>CollabFlow Educação Corporativa Ltda</strong><br>CNPJ 46.735.581/0001-00<br>São Paulo, SP</p>
+    <p><a href="mailto:alcides@collab-flow.org">alcides@collab-flow.org</a><br><a href="https://www.linkedin.com/company/collabflow/">CollabFlow no LinkedIn</a><br>© CollabFlow. Todos os direitos reservados.</p>
+  </div>
+</footer>
+<script src="projetos.js"></script>
+<script>
+  const novo = (tag, classe, texto) => Object.assign(document.createElement(tag), { className: classe, textContent: texto });
+  for (const { titulo, descricao, status, categoria, repo, app } of PROJETOS) {
+    const card = novo("li", "card", "");
+    const links = novo("p", "links", "");
+    for (const [texto, url] of [["Acessar app", app], ["Repositório", repo]]) {
+      if (!url) continue;
+      const a = novo("a", "", texto);
+      a.href = url;
+      a.setAttribute("aria-label", `${texto}: ${titulo}`);
+      links.append(a);
+    }
+    card.append(
+      novo("h3", "", titulo),
+      novo("p", status === "Publicado" ? "status publicado" : "status", status),
+      novo("p", "desc", descricao),
+      novo("p", "stack", categoria),
+      links,
+    );
+    document.getElementById("lista-projetos").append(card);
+  }
+</script>
+</body>
+</html>
