@@ -4,10 +4,11 @@
 const PROJETOS = [
   {
     titulo: "app-map",
-    descricao: "Mapa de arquitetura corporativa: cadastra aplicações e interfaces e gera grafos com filtros.",
-    status: "Em desenvolvimento",
-    categoria: "Arquitetura corporativa · Python",
+    descricao: "Mapa de arquitetura corporativa direto no navegador: cadastra aplicações e interfaces e gera grafos com filtros. Os dados não saem do seu computador.",
+    status: "Publicado",
+    categoria: "Arquitetura corporativa · JavaScript e Python",
     repo: "https://github.com/avieirajr/app-map",
+    app: "https://app-map-two.vercel.app",
   },
   {
     titulo: "Placar de Truco",
