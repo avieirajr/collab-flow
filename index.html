@@ -3,25 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Collab Flow</title>
-<meta name="description" content="Collab Flow: site em construção.">
+<title>CollabFlow | Educação corporativa e consultoria em gestão</title>
+<meta name="description" content="Desenvolvimento profissional e gerencial, consultoria em gestão empresarial e apoio à educação corporativa. São Paulo, SP.">
 <link rel="canonical" href="https://collab-flow.org/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://collab-flow.org/">
+<meta property="og:title" content="CollabFlow">
+<meta property="og:description" content="Educação corporativa e consultoria em gestão para organizações.">
+<meta name="theme-color" content="#fafaf8">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { color-scheme: light dark; }
-  body {
-    margin: 0; min-height: 100vh; display: grid; place-content: center;
-    padding: 1.5rem; box-sizing: border-box; text-align: center;
-    font-family: system-ui, sans-serif;
-    background: light-dark(#f6f8f7, #111a18); color: light-dark(#14302a, #e4efeb);
+  @font-face {
+    font-family: "Hanken Grotesk";
+    src: url("fonts/hanken-grotesk.woff2") format("woff2");
+    font-weight: 400 600;
+    font-display: swap;
   }
-  h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); letter-spacing: -.03em; }
-  p { margin: .75rem 0 0; font-size: 1.25rem; }
+  :root {
+    color-scheme: light;
+    --paper: #fafaf8;
+    --ink: #1f2426;
+    --muted: #596163;
+    --line: #dcdfdd;
+    --petrol: #12495a;
+    --section: clamp(4.5rem, 11vw, 9rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.65 "Hanken Grotesk", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p, ul { margin: 0; padding: 0; }
+  h1, h2, h3 { font-weight: 500; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a { color: var(--petrol); text-underline-offset: .25em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+  .wrap { width: min(100% - 3rem, 70rem); margin-inline: auto; }
+  .skip { position: absolute; left: -999rem; }
+  .skip:focus { left: 1.5rem; top: 1rem; background: var(--paper); padding: .5rem 1rem; z-index: 1; }
+
+  .top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+    gap: .5rem 2rem; padding-block: 1.75rem;
+  }
+  .brand { font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+  .top ul { display: flex; gap: 1.75rem; list-style: none; }
+  .top li a { display: block; padding-block: .5rem; color: var(--muted); text-decoration: none; }
+  .top li a:hover { color: var(--petrol); }
+
+  .hero { padding-block: clamp(4rem, 13vw, 10rem) var(--section); }
+  h1 { max-width: 24ch; font-size: clamp(2.25rem, 6vw, 4.25rem); line-height: 1.08; letter-spacing: -.035em; }
+  h1 span { display: block; text-wrap: balance; }
+  .hero p { max-width: 35rem; margin-top: 2rem; font-size: 1.1875rem; color: var(--muted); }
+  .button {
+    display: inline-block; margin-top: 2.5rem; padding: .75rem 1.5rem;
+    border: 1px solid currentColor; border-radius: 3px;
+    font-weight: 500; text-decoration: none; transition: background-color .15s, color .15s;
+  }
+  .button:hover { background: var(--petrol); color: var(--paper); }
+
+  h2 { font-size: clamp(1.625rem, 3vw, 2.125rem); line-height: 1.2; letter-spacing: -.025em; }
+  h3 { font-size: 1.3125rem; line-height: 1.3; letter-spacing: -.015em; }
+
+  .practice { padding-bottom: var(--section); }
+  .practice ul { margin-top: 2.5rem; list-style: none; }
+  .split { display: grid; gap: 1rem 4rem; }
+  .practice li { padding-block: 2.25rem; border-top: 1px solid var(--line); }
+  .practice li p { max-width: 36rem; color: var(--muted); }
+
+  .about { padding-block: var(--section); background: #f0f1ee; }
+  .about p { max-width: 36rem; }
+  .about p + p { margin-top: 1.25rem; }
+  .lead { margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid #cfd3d0; max-width: 36rem; }
+  .lead h3 { font-size: 1.0625rem; margin-bottom: .25rem; }
+
+  .contact { padding-block: var(--section); background: var(--petrol); color: #fff; }
+  .contact p { max-width: 36rem; color: #d6e2e5; font-size: 1.1875rem; }
+  .contact a { color: #fff; }
+  .contact .button { margin-top: 2rem; }
+  .contact .button:hover { background: #fff; color: var(--petrol); }
+
+  footer { padding-block: 3rem; font-size: .9375rem; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 4rem; }
+  footer strong { font-weight: 500; color: var(--ink); }
+
+  @media (min-width: 48rem) {
+    .split { grid-template-columns: 5fr 7fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .button { transition: none; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Collab Flow</h1>
-  <p>Em breve.</p>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="wrap top">
+  <a class="brand" href="/">CollabFlow</a>
+  <nav aria-label="Principal">
+    <ul>
+      <li><a href="#atuacao">Atuação</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="conteudo">
+  <section class="wrap hero">
+    <h1><span>Desenvolvemos profissionais e gestores.</span> <span>Apoiamos empresas na gestão.</span></h1>
+    <p>A CollabFlow é uma empresa de educação corporativa. Trabalhamos com treinamento profissional e gerencial, consultoria em gestão e apoio a programas de aprendizagem nas organizações.</p>
+    <a class="button" href="https://www.linkedin.com/company/collabflow/">Conversar pelo LinkedIn</a>
+  </section>
+
+  <section class="wrap practice" id="atuacao">
+    <h2>Atuação</h2>
+    <ul>
+      <li class="split">
+        <h3>Desenvolvimento Profissional e Gerencial</h3>
+        <p>Treinamentos para profissionais e para quem lidera equipes, com foco em situações do trabalho: definir prioridades, conduzir pessoas, tomar decisões e acompanhar resultados.</p>
+      </li>
+      <li class="split">
+        <h3>Consultoria em Gestão Empresarial</h3>
+        <p>Apoio à direção e às áreas para analisar como o trabalho está organizado, identificar o que precisa mudar e colocar as mudanças em prática.</p>
+      </li>
+      <li class="split">
+        <h3>Soluções e Apoio à Educação Corporativa</h3>
+        <p>Suporte a empresas que mantêm ou querem estruturar programas internos de aprendizagem, do levantamento de necessidades à organização dos conteúdos.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="about" id="sobre">
+    <div class="wrap split">
+      <h2>Sobre a CollabFlow</h2>
+      <div>
+        <p>A CollabFlow atua desde 2022, com sede em São Paulo. O treinamento em desenvolvimento profissional e gerencial é a nossa atividade principal.</p>
+        <p>A consultoria em gestão e o apoio à educação complementam esse trabalho, porque o que se aprende em um treinamento depende da forma como a empresa é gerida no dia a dia.</p>
+        <div class="lead">
+          <h3>Liderança</h3>
+          <p>A experiência e a formação do responsável pela CollabFlow estão no <a href="https://www.linkedin.com/in/avieirajr/">perfil no LinkedIn</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contato">
+    <div class="wrap split">
+      <h2>Converse com a CollabFlow</h2>
+      <div>
+        <p>Se a sua empresa avalia um treinamento, um projeto de consultoria ou um programa de educação corporativa, escreva para nós pelo LinkedIn.</p>
+        <a class="button" href="https://www.linkedin.com/company/collabflow/">Falar com a CollabFlow</a>
+        <!-- E-mail corporativo: incluir aqui quando estiver definido. -->
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>CollabFlow Educação Corporativa Ltda</strong><br>CNPJ 46.735.581/0001-00<br>São Paulo, SP</p>
+    <p><a href="https://www.linkedin.com/company/collabflow/">CollabFlow no LinkedIn</a><br>© CollabFlow. Todos os direitos reservados.</p>
+  </div>
+</footer>
 </body>
 </html>
