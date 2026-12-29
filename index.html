@@ -3,14 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CollabFlow | Liderança, gestão e produtos digitais</title>
-<meta name="description" content="Educação corporativa, consultoria em gestão e produtos digitais, com agilidade organizacional e IA aplicada aos negócios. São Paulo, SP.">
+<title>CollabFlow | Educação corporativa e consultoria em gestão</title>
+<meta name="description" content="Educação corporativa, desenvolvimento profissional e gerencial e consultoria em gestão. São Paulo, SP.">
 <link rel="canonical" href="https://collab-flow.org/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://collab-flow.org/">
 <meta property="og:title" content="CollabFlow">
-<meta property="og:description" content="Educação corporativa, consultoria em gestão e produtos digitais, com agilidade e IA aplicada aos negócios.">
+<meta property="og:description" content="Educação corporativa, desenvolvimento profissional e gerencial e consultoria em gestão. São Paulo, SP.">
+<meta property="og:image" content="https://collab-flow.org/og.png">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <meta name="theme-color" content="#fafaf8">
 <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -26,7 +29,6 @@
     --ink: #1f2426;
     --muted: #596163;
     --line: #dcdfdd;
-    --petrol: #12495a;
     --section: clamp(4.5rem, 11vw, 9rem);
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -41,7 +43,7 @@
   h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
   h1, h2, h3 { font-weight: 500; text-wrap: balance; }
   p { text-wrap: pretty; }
-  a { color: var(--petrol); text-underline-offset: .25em; text-decoration-thickness: 1px; }
+  a { color: var(--ink); text-underline-offset: .25em; text-decoration-thickness: 1px; }
   a:hover { text-decoration-thickness: 2px; }
   :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
@@ -50,15 +52,15 @@
   .skip:focus { left: 1.5rem; top: 1rem; background: var(--paper); padding: .5rem 1rem; z-index: 1; }
 
   .top {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
-    gap: .5rem 2rem; padding-block: 1.75rem;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: .5rem 2rem; padding-block: 1.5rem;
   }
-  .brand { font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+  .brand img { display: block; width: 5.5rem; height: 5.5rem; }
   .top ul { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 3vw, 1.75rem); list-style: none; }
   .top li a { display: block; padding-block: .5rem; color: var(--muted); text-decoration: none; }
-  .top li a:hover { color: var(--petrol); }
+  .top li a:hover { color: var(--ink); }
 
-  .hero { padding-block: clamp(4rem, 13vw, 10rem) var(--section); }
+  .hero { padding-block: clamp(3rem, 9vw, 7rem) var(--section); }
   h1 { max-width: 22ch; font-size: clamp(2.25rem, 6vw, 4.25rem); line-height: 1.08; letter-spacing: -.035em; }
   .hero p { max-width: 35rem; margin-top: 2rem; font-size: 1.1875rem; color: var(--muted); }
   .button {
@@ -67,7 +69,7 @@
     font-weight: 500; text-decoration: none; transition: background-color .15s, color .15s;
   }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; margin-top: 2.5rem; }
-  .button:hover { background: var(--petrol); color: var(--paper); }
+  .button:hover { background: var(--ink); color: var(--paper); }
 
   h2 { font-size: clamp(1.625rem, 3vw, 2.125rem); line-height: 1.2; letter-spacing: -.025em; }
   h3 { font-size: 1.3125rem; line-height: 1.3; letter-spacing: -.015em; }
@@ -77,17 +79,19 @@
   .split p + p { margin-top: 1.25rem; }
   .rows { margin-top: 2.5rem; list-style: none; }
   .rows > li { padding-block: 2.25rem; border-top: 1px solid var(--line); }
-  .rows p, .plain { color: var(--muted); }
-  .plain { list-style: none; }
-  .plain li + li { margin-top: .375rem; }
+  .rows p { color: var(--muted); }
 
-  .practice { padding-bottom: var(--section); }
-  .about { --line: #cfd3d0; --muted: #525a5c; padding-block: var(--section); background: #f0f1ee; }
-  .about .rows { margin-top: 4rem; }
-  .role { margin-top: .5rem; color: var(--muted); }
-  .publications { padding-block: var(--section); }
+  .section { padding-bottom: var(--section); }
+  .tint { padding-block: var(--section); background: #f0f1ee; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.5rem; margin-top: 3rem; list-style: none; }
+  .card { display: flex; flex-direction: column; padding: 1.75rem; background: #fff; border: 1px solid var(--line); border-radius: 3px; }
+  .card .status { order: -1; margin-bottom: 1.25rem; font-size: .875rem; color: var(--muted); }
+  .card .desc { margin-block: .5rem 1.5rem; color: var(--muted); }
+  .card .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: auto; }
+  #sobre { padding-top: var(--section); }
+  .founder { color: var(--muted); }
 
-  .contact { padding-block: var(--section); background: var(--petrol); color: #fff; }
+  .contact { padding-block: var(--section); background: var(--ink); color: #fff; }
   .contact p { color: #d6e2e5; font-size: 1.1875rem; }
   .contact a { color: #fff; }
   .contact .mail { font-size: clamp(1.375rem, 3vw, 1.75rem); font-weight: 500; }
@@ -112,12 +116,12 @@
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
 <header class="wrap top">
-  <a class="brand" href="/">CollabFlow</a>
+  <a class="brand" href="/"><img src="logo.png" alt="CollabFlow, página inicial" width="88" height="88"></a>
   <nav aria-label="Principal">
     <ul>
       <li><a href="#atuacao">Atuação</a></li>
-      <li><a href="#lideranca">Liderança</a></li>
-      <li><a href="#publicacoes">Publicações</a></li>
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#sobre">Sobre</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
   </nav>
@@ -125,111 +129,56 @@
 
 <main id="conteudo">
   <section class="wrap hero">
-    <h1>Transformação digital depende de liderança preparada e operação bem gerida.</h1>
-    <p>A CollabFlow desenvolve líderes, melhora a gestão e evolui produtos digitais, com agilidade organizacional, melhoria contínua e IA aplicada aos negócios.</p>
+    <h1>Educação corporativa, desenvolvimento gerencial e consultoria em gestão.</h1>
+    <p>A CollabFlow trabalha com empresas que querem preparar suas lideranças, organizar a gestão e melhorar a operação.</p>
     <div class="actions">
       <a class="button" href="mailto:alcides@collab-flow.org">Falar por e-mail</a>
       <a href="https://www.linkedin.com/company/collabflow/">CollabFlow no LinkedIn</a>
     </div>
   </section>
 
-  <section class="wrap practice" id="atuacao">
-    <div class="split">
-      <h2>Atuação</h2>
-      <p>Desde 2022, em São Paulo, trabalhamos com empresas em três frentes.</p>
-    </div>
+  <section class="wrap section" id="atuacao">
+    <h2>Atuação</h2>
     <ul class="rows">
       <li class="split">
         <h3>Desenvolvimento Profissional e Gerencial</h3>
-        <p>Capacitação de líderes e equipes em agilidade organizacional, OKR, Kanban, Scrum, Lean Six Sigma e Flight Levels.</p>
+        <p>Capacitação de líderes e equipes para definir prioridades, conduzir pessoas e acompanhar resultados.</p>
       </li>
       <li class="split">
-        <h3>Consultoria em Gestão e Produtos Digitais</h3>
-        <p>Estruturação de roadmaps, melhoria contínua, eficiência operacional, experiência do cliente (CX) e evolução de produtos digitais com IA e modelos de linguagem (LLMs).</p>
+        <h3>Consultoria em Gestão</h3>
+        <p>Apoio para analisar como o trabalho está organizado, identificar o que precisa mudar e colocar as mudanças em prática.</p>
       </li>
       <li class="split">
-        <h3>Educação Corporativa e Facilitação</h3>
-        <p>Workshops executivos, palestras e programas sob medida em temas como Fit for Purpose, Kanban e liderança.</p>
+        <h3>Educação Corporativa</h3>
+        <p>Workshops e programas sob medida, do levantamento de necessidades à condução das turmas.</p>
       </li>
     </ul>
   </section>
 
-  <section class="about" id="lideranca">
+  <section class="tint" id="apps">
     <div class="wrap">
       <div class="split">
-        <div>
-          <h2>Alcides Vieira Junior</h2>
-          <p class="role">Fundador da CollabFlow</p>
-        </div>
-        <div>
-          <p>São mais de 25 anos em tecnologia, gestão de produtos digitais, transformação digital e business agility, em empresas como Suzano, Chubb Seguros, FIS Global, Dock (Conductor), BNP Paribas Cardif e Mapfre.</p>
-          <p><a href="https://www.linkedin.com/in/avieirajr/">Perfil completo no LinkedIn</a></p>
-        </div>
+        <h2>Apps &amp; Laboratório</h2>
+        <p>Aplicativos publicados e em desenvolvimento. Os projetos abertos estão no <a href="https://github.com/avieirajr">GitHub</a>.</p>
       </div>
-
-      <ul class="rows">
-        <li class="split">
-          <h3>Capacitação em operações</h3>
-          <p>Mais de 250 profissionais capacitados em áreas centrais do negócio: Logística, S&amp;OP, Indústria e Florestal.</p>
-        </li>
-        <li class="split">
-          <h3>Formação</h3>
-          <ul class="plain">
-            <li>FDC: Gestão de Negócios</li>
-            <li>FGV: MBAs em Gerenciamento de Projetos e em E-Management TI</li>
-            <li>UC Irvine: Business &amp; Management</li>
-            <li>UNIMAR: Ciência da Computação</li>
-          </ul>
-        </li>
-        <li class="split">
-          <h3>Certificações</h3>
-          <ul class="plain">
-            <li>Lean Six Sigma Black Belt</li>
-            <li>AKT, AKC e ESPP (Kanban University)</li>
-            <li>Flight Levels (FLIN)</li>
-            <li>CSP-SM, A-CSM e CSPO (Scrum Alliance)</li>
-            <li>PSM II</li>
-            <li>Google LLM</li>
-          </ul>
-        </li>
-      </ul>
+      <!-- Os cards vêm da lista em apps.js -->
+      <ul class="cards" id="lista-apps"></ul>
     </div>
   </section>
 
-  <section class="wrap publications" id="publicacoes">
-    <h2>Publicações e palestras</h2>
-    <ul class="rows">
-      <li class="split">
-        <h3>Artigos no Kanban.plus</h3>
-        <ul class="plain" lang="en">
-          <li>Suzano: Human Resource for Everyone</li>
-          <li>3-5-3 (Scrum) Better with Kanban</li>
-          <li>F4P and the pulp and paper industry</li>
-        </ul>
-      </li>
-      <li class="split">
-        <h3>eBooks</h3>
-        <ul class="plain">
-          <li>Desvendando o Poder do Fit for Purpose</li>
-          <li>Kanban na Prática</li>
-        </ul>
-      </li>
-      <li class="split">
-        <h3>Tradução</h3>
-        <p><cite lang="en">Discovering Kanban</cite>, de David J. Anderson</p>
-      </li>
-      <li class="split">
-        <h3>Eventos</h3>
-        <p>Agile Brazil, Agile Trends, Agile en Chile, Kanban Brazil, Hack Town SRS, ConAgile, Caipira Ágil, ABTCP e XP Conference (XP2026).</p>
-      </li>
-    </ul>
+  <section class="wrap section split" id="sobre">
+    <h2>Sobre</h2>
+    <div>
+      <p>A CollabFlow é uma empresa de educação corporativa de São Paulo, em atividade desde 2022.</p>
+      <p class="founder">Fundada por <a href="https://www.linkedin.com/in/avieirajr/">Alcides Vieira Junior</a></p>
+    </div>
   </section>
 
   <section class="contact" id="contato">
     <div class="wrap split">
       <h2>Converse com a CollabFlow</h2>
       <div>
-        <p>Conte o que a sua empresa precisa desenvolver ou melhorar. O contato é direto com o fundador.</p>
+        <p>Conte o que a sua empresa precisa desenvolver ou melhorar.</p>
         <p class="mail"><a href="mailto:alcides@collab-flow.org">alcides@collab-flow.org</a></p>
         <p><a href="https://www.linkedin.com/company/collabflow/">CollabFlow no LinkedIn</a></p>
       </div>
@@ -243,5 +192,22 @@
     <p><a href="mailto:alcides@collab-flow.org">alcides@collab-flow.org</a><br><a href="https://www.linkedin.com/company/collabflow/">CollabFlow no LinkedIn</a><br>© CollabFlow. Todos os direitos reservados.</p>
   </div>
 </footer>
+<script src="apps.js"></script>
+<script>
+  const novo = (tag, classe, texto) => Object.assign(document.createElement(tag), { className: classe, textContent: texto });
+  for (const { titulo, descricao, status, repo, app } of APPS) {
+    const card = novo("li", "card", "");
+    const links = novo("p", "links", "");
+    for (const [texto, url] of [["Abrir app", app], ["Ver no GitHub", repo]]) {
+      if (!url) continue;
+      const a = novo("a", "", texto);
+      a.href = url;
+      a.setAttribute("aria-label", `${texto}: ${titulo}`);
+      links.append(a);
+    }
+    card.append(novo("h3", "", titulo), novo("p", "status", status), novo("p", "desc", descricao), links);
+    document.getElementById("lista-apps").append(card);
+  }
+</script>
 </body>
 </html>
