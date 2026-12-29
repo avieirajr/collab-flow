@@ -62,6 +62,16 @@
     </ul>
   </section>
 
+  <section class="wrap" id="turmas">
+    <div class="split">
+      <h2>Próximas Turmas</h2>
+      <p>Treinamentos realizados em parceria com a Improvee. Para turmas <span class="nowrap">in-company</span>, entre em contato por <a href="mailto:alcides@collab-flow.org">alcides@collab-flow.org</a>.</p>
+    </div>
+    <!-- Os cards vêm de turmas.json; sem turmas, fica só o aviso abaixo -->
+    <p class="empty" id="sem-turmas">Novas datas em breve — <a href="mailto:alcides@collab-flow.org">fale conosco</a> para receber a agenda ou solicitar uma turma <span class="nowrap">in-company</span>.</p>
+    <ul class="cards" id="lista-turmas" hidden></ul>
+  </section>
+
   <section class="wrap split" id="apps">
     <h2>Apps &amp; Laboratório</h2>
     <div>
@@ -96,5 +106,36 @@
     <p><a href="mailto:alcides@collab-flow.org">alcides@collab-flow.org</a><br><a href="https://www.linkedin.com/company/collabflow/">CollabFlow no LinkedIn</a><br>© CollabFlow. Todos os direitos reservados.</p>
   </div>
 </footer>
+<script>
+  const novo = (tag, classe, texto) => Object.assign(document.createElement(tag), { className: classe, textContent: texto });
+  fetch("turmas.json", { cache: "no-cache" })
+    .then((resposta) => resposta.json())
+    .then(({ turmas }) => {
+      if (!turmas.length) return;
+      const lista = document.getElementById("lista-turmas");
+      for (const { titulo, data, formato, parceiro, status, link } of turmas) {
+        const aberta = status === "Inscrições abertas";
+        const card = novo("li", "card", "");
+        card.append(
+          novo("h3", "", titulo),
+          novo("p", aberta ? "status ativo" : "status", status),
+          novo("p", "desc", `${data}\u00a0· ${formato}`),
+          novo("p", "stack", `Em parceria com ${parceiro}`),
+        );
+        if (link) {
+          const a = novo("a", "", aberta ? "Inscrever-se" : "Saber mais");
+          a.href = link;
+          a.setAttribute("aria-label", `${a.textContent}: ${titulo}`);
+          const links = novo("p", "links", "");
+          links.append(a);
+          card.append(links);
+        }
+        lista.append(card);
+      }
+      lista.hidden = false;
+      document.getElementById("sem-turmas").hidden = true;
+    })
+    .catch((erro) => console.error("Não foi possível ler turmas.json:", erro));
+</script>
 </body>
 </html>

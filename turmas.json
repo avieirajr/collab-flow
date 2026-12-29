@@ -1,0 +1,22 @@
+{
+  "leia-me": "O site mostra só o que está em 'turmas'. Para abrir uma turma, copie um item de 'exemplos' para dentro de 'turmas' e edite. Separe os itens com vírgula. Status: Inscrições abertas, Em breve ou Lista de espera. Sem URL de inscrição, deixe link vazio.",
+  "turmas": [],
+  "exemplos": [
+    {
+      "titulo": "Nome do treinamento",
+      "data": "10 e 11 de março de 2027",
+      "formato": "Online",
+      "parceiro": "Improvee",
+      "status": "Inscrições abertas",
+      "link": "https://improvee.com.br/"
+    },
+    {
+      "titulo": "Nome de outro treinamento",
+      "data": "Abril de 2027",
+      "formato": "Presencial",
+      "parceiro": "Improvee",
+      "status": "Em breve",
+      "link": ""
+    }
+  ]
+}
