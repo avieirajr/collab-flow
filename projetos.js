@@ -10,4 +10,12 @@ const PROJETOS = [
     repo: "https://github.com/avieirajr/app-map",
     app: "https://app-map-two.vercel.app",
   },
+  {
+    titulo: "Simulador Fit for Purpose (F4P)",
+    descricao: "Simulador educacional do Fit for Purpose, de David J. Anderson e Alexei Zheglov: estratégia, captação de cards, Box Score e Matriz A-Z, com prática do aluno.",
+    status: "Publicado",
+    categoria: "Educação · Python",
+    repo: "https://github.com/avieirajr/f4p-sim",
+    app: "https://f4p-sim.vercel.app",
+  },
 ];
